@@ -1,0 +1,36 @@
+<Window x:Class="XamDataGrid_Hide_Record.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:igWPF="http://schemas.infragistics.com/xaml/wpf"
+        xmlns:local="clr-namespace:XamDataGrid_Hide_Record"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="500">
+    <Grid>
+        <igWPF:XamDataGrid x:Name="xamDataGrid1" DataSource="{Binding GridData}" >
+            <igWPF:XamDataGrid.Resources>
+                <Style TargetType="{x:Type igWPF:DataRecordPresenter}" >
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding DataItem.IsVisible}" Value="False">
+                            <Setter Property="Height" Value="0"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </igWPF:XamDataGrid.Resources>
+            <igWPF:XamDataGrid.FieldLayoutSettings>
+                <igWPF:FieldLayoutSettings AutoGenerateFields="False" />
+            </igWPF:XamDataGrid.FieldLayoutSettings>
+            <igWPF:XamDataGrid.FieldLayouts>
+                <igWPF:FieldLayout>
+                    <igWPF:FieldLayout.Fields>
+                        <igWPF:Field Name="Id" />
+                        <igWPF:Field Name="Test1" />
+                        <igWPF:Field Name="Test2" >
+                        </igWPF:Field>
+                    </igWPF:FieldLayout.Fields>
+                </igWPF:FieldLayout>
+            </igWPF:XamDataGrid.FieldLayouts>
+        </igWPF:XamDataGrid>
+    </Grid>
+</Window>
